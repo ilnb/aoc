@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct pair {
+typedef struct {
   int x, y;
 } pair;
 
@@ -87,13 +87,14 @@ int main() {
   for (int j = 0; j < LEN; j++) {
     int i;
     for (i = 0; i < LEN && grid[j][i] != '^'; i++)
-      if (grid[j][i] == '^') {
-      }
+      if (grid[j][i] == '^')
+        break;
     if (i != LEN) {
       row = j, col = i;
       break;
     }
   }
-  printf("steps: %d\nobs: %d\n", move1(row, col, grid), move2(row, col, grid));
+  printf("steps: %d\n", move1(row, col, grid));
+  printf("obs: %d\n", move2(row, col, grid));
   return 0;
 }
