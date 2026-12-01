@@ -6,7 +6,7 @@ pub fn build(b: *std.Build) void {
         std.builtin.OptimizeMode,
         "optimize",
         "Optimization mode",
-    ) orelse .ReleaseFast;
+    ) orelse .fast;
 
     const queue = b.createModule(.{
         .root_source_file = b.path("src/queue.zig"),
@@ -50,8 +50,6 @@ pub fn build(b: *std.Build) void {
     arr_run_step.dependOn(&arr_cmd.step);
     arr_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        main_cmd.addArgs(args);
-        arr_cmd.addArgs(args);
-    }
+    main_cmd.addPassthruArgs();
+    arr_cmd.addPassthruArgs();
 }

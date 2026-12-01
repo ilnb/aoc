@@ -15,7 +15,7 @@ pub fn main(init: std.process.Init) !void {
     const reader = &file_r.interface;
 
     var dial: u32 = 50;
-    var p1: u32, var p2: u32 = .{0} ** 2;
+    var p1: u32, var p2: u32 = .{ 0, 0 };
     while (try reader.takeDelimiter('\n')) |l| {
         const dir = l[0];
         var val = try std.fmt.parseInt(u32, l[1..], 10);

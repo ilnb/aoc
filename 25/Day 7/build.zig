@@ -6,7 +6,7 @@ pub fn build(b: *std.Build) void {
         std.builtin.OptimizeMode,
         "optimize",
         "Optimization mode",
-    ) orelse .ReleaseFast;
+    ) orelse .fast;
 
     const main_exe = b.addExecutable(.{
         .name = "main",
@@ -23,7 +23,5 @@ pub fn build(b: *std.Build) void {
     main_run_step.dependOn(&main_cmd.step);
     main_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        main_cmd.addArgs(args);
-    }
+    main_cmd.addPassthruArgs();
 }

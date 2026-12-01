@@ -25,7 +25,7 @@ pub fn main(init: std.process.Init) !void {
     while (try reader.takeDelimiter('\n')) |l| {
         try lines.append(ga, try ga.dupe(u8, l));
 
-        var prev: u8, var curr: u8 = .{0} ** 2;
+        var prev: u8, var curr: u8 = .{ 0, 0 };
 
         var i: i32 = @intCast(l.len - 2);
         var save: usize = 0;

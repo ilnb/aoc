@@ -71,8 +71,8 @@ pub fn main(init: std.process.Init) !void {
         try machines.append(ga, m);
     }
 
-    var p1arr: [8]u16 = .{0} ** 8;
-    var p2arr: [8]u16 = .{0} ** 8;
+    var p1arr: [8]u16 = @splat(0);
+    var p2arr: [8]u16 = @splat(0);
     var threads: [8]std.Thread = undefined;
 
     const N = machines.items.len;
@@ -150,7 +150,7 @@ fn toggleToJolt(cfg: u16, buttons: []u16, joltage: []u16) u16 {
     }
 
     var min_cost: u16 = std.math.maxInt(u16);
-    findMinCost(&min_cost, 0, cfg, new_cfg, buttons, joltage, [_]u8{0} ** 16);
+    findMinCost(&min_cost, 0, cfg, new_cfg, buttons, joltage, @splat(0));
     return min_cost;
 }
 
@@ -161,7 +161,7 @@ fn findMinCost(min_cost: *u16, idx: u16, curr: u16, final: u16, buttons: []u16, 
             var val: u16 = 0;
             for (presses) |p| val += p;
 
-            var s_jolts = [_]i32{0} ** 16;
+            var s_jolts: [16]i32 = @splat(0);
             for (joltage, 0..) |j, i| s_jolts[i] = @intCast(j);
 
             for (presses, 0..) |p, i| {
@@ -180,7 +180,7 @@ fn findMinCost(min_cost: *u16, idx: u16, curr: u16, final: u16, buttons: []u16, 
                 s_jolts[i] = @divTrunc(s_jolts[i], 2);
             }
 
-            var new_jolts = [_]u16{0} ** 16;
+            var new_jolts: [16]u16 = @splat(0);
             for (0..joltage.len) |i| new_jolts[i] = @intCast(s_jolts[i]);
 
             const cost = toggleToJolt(final, buttons, new_jolts[0..joltage.len]);

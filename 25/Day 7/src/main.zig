@@ -15,7 +15,7 @@ pub fn main(init: std.process.Init) !void {
     var file_r = file.reader(io, &file_buf);
     const reader = &file_r.interface;
 
-    var tl: [N]u64 = .{0} ** N;
+    var tl: [N]u64 = @splat(0);
 
     const pos: usize = blk: {
         const l = (try reader.takeDelimiter('\n')).?;

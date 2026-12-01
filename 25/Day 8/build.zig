@@ -6,7 +6,7 @@ pub fn build(b: *std.Build) void {
         std.builtin.OptimizeMode,
         "optimize",
         "Optimization mode",
-    ) orelse .ReleaseFast;
+    ) orelse .fast;
 
     const dsu = b.createModule(.{
         .root_source_file = b.path("src/dsu.zig"),
@@ -32,7 +32,5 @@ pub fn build(b: *std.Build) void {
     main_run_step.dependOn(&main_cmd.step);
     main_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        main_cmd.addArgs(args);
-    }
+    main_cmd.addPassthruArgs();
 }
