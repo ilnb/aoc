@@ -1,19 +1,13 @@
 const std = @import("std");
 const AL = std.ArrayList;
-const Queue = @import("queue").Queue;
+const Queue = @import("queue.zig").Queue;
 
 const Bit = packed struct { s: u12, e: u12, d: u12, f: u12 };
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const ga = init.gpa;
-    const args = try init.minimal.args.toSlice(init.arena.allocator());
-    if (args.len < 2) {
-        std.debug.print("Provide the input file from cmdline\n", .{});
-        return error.ExpectedArgument;
-    }
-
-    const file = try std.Io.Dir.cwd().openFile(io, args[1], .{ .mode = .read_only });
+    const file = try std.Io.Dir.cwd().openFile(io, "input", .{ .mode = .read_only });
     defer file.close(io);
     var file_buf: [128]u8 = undefined;
     var file_r = file.reader(io, &file_buf);
@@ -26,11 +20,11 @@ pub fn main(init: std.process.Init) !void {
         node_map.deinit();
     }
 
-    var graph = std.AutoHashMap(u12, AL(u12)).init(ga);
+    var graph = AL(AL(u12)).empty;
+    try graph.appendNTimes(ga, AL(u12).empty, 10);
     defer {
-        var itr = graph.valueIterator();
-        while (itr.next()) |v| v.deinit(ga);
-        graph.deinit();
+        for (graph.items) |*l| l.deinit(ga);
+        graph.deinit(ga);
     }
 
     var idx: u12 = 0;
@@ -40,22 +34,23 @@ pub fn main(init: std.process.Init) !void {
         if (node_map.get(p) == null) {
             try node_map.put(try ga.dupe(u8, p), idx);
             idx += 1;
+            if (idx == graph.items.len + 1) {
+                try graph.append(ga, AL(u12).empty);
+            }
         }
 
         const pidx = node_map.get(p).?;
-        if (graph.get(pidx) == null) {
-            try graph.put(pidx, AL(u12).empty);
-            graph.getPtr(pidx).?.* = try .initCapacity(ga, 10);
-        }
 
         while (itr.next()) |node| {
             if (node_map.get(node) == null) {
                 try node_map.put(try ga.dupe(u8, node), idx);
                 idx += 1;
+                if (idx == graph.items.len + 1) {
+                    try graph.append(ga, AL(u12).empty);
+                }
             }
-
             const nidx = node_map.get(node).?;
-            try graph.getPtr(pidx).?.append(ga, nidx);
+            try graph.items[pidx].append(ga, nidx);
         }
     }
 
@@ -75,23 +70,23 @@ pub fn main(init: std.process.Init) !void {
     try stdout.flush();
 }
 
-fn getOut(u: u12, e: u12, graph: *std.AutoHashMap(u12, AL(u12))) u32 {
+fn getOut(u: u12, e: u12, graph: *AL(AL(u12))) u32 {
     if (u == e) return 1;
 
     var ret: u32 = 0;
-    for (graph.getPtr(u).?.items) |v| {
+    for (graph.items[u].items) |v| {
         ret += getOut(v, e, graph);
     }
     return ret;
 }
 
-fn surfIt(ga: std.mem.Allocator, graph: *std.AutoHashMap(u12, AL(u12)), bit: Bit) !u64 {
+fn surfIt(ga: std.mem.Allocator, graph: *AL(AL(u12)), bit: Bit) !u64 {
     const s, const e, const d, const f = .{ bit.s, bit.e, bit.d, bit.f };
 
     var topo = try topoSort(ga, graph);
     defer topo.deinit(ga);
 
-    const n = graph.count() + 1;
+    const n = graph.items.len + 1;
     var dp: AL([4]u64) = try .initCapacity(ga, n);
     defer dp.deinit(ga);
 
@@ -99,8 +94,8 @@ fn surfIt(ga: std.mem.Allocator, graph: *std.AutoHashMap(u12, AL(u12)), bit: Bit
     dp.items[s][0] = 1;
 
     for (topo.items) |u| {
-        const uptr = graph.getPtr(u) orelse continue;
-        for (uptr.items) |v| {
+        if (u == graph.items.len) continue;
+        for (graph.items[u].items) |v| {
             for (0..4) |mask| {
                 var nm = mask;
                 if (v == d) nm |= 0b10;
@@ -113,16 +108,15 @@ fn surfIt(ga: std.mem.Allocator, graph: *std.AutoHashMap(u12, AL(u12)), bit: Bit
     return dp.items[e][0b11];
 }
 
-fn topoSort(ga: std.mem.Allocator, graph: *std.AutoHashMap(u12, AL(u12))) !AL(u12) {
-    const n = graph.count() + 1;
+fn topoSort(ga: std.mem.Allocator, graph: *AL(AL(u12))) !AL(u12) {
+    const n = graph.items.len + 1;
 
     var indeg: AL(u12) = try .initCapacity(ga, n);
     defer indeg.deinit(ga);
     try indeg.appendNTimes(ga, 0, n);
 
-    var it = graph.valueIterator();
-    while (it.next()) |l| {
-        for (l.items) |v| indeg.items[v] += 1;
+    for (graph.items) |u| {
+        for (u.items) |v| indeg.items[v] += 1;
     }
 
     var q = Queue(u12).init(ga);
@@ -135,9 +129,9 @@ fn topoSort(ga: std.mem.Allocator, graph: *std.AutoHashMap(u12, AL(u12))) !AL(u1
 
     while (q.pop()) |u| {
         try ret.append(ga, u);
+        if (u == graph.items.len) continue;
 
-        const uptr = graph.getPtr(u) orelse continue;
-        for (uptr.items) |v| {
+        for (graph.items[u].items) |v| {
             indeg.items[v] -= 1;
             if (indeg.items[v] == 0) try q.push(@intCast(v));
         }

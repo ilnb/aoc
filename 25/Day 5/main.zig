@@ -4,13 +4,7 @@ const parseInt = std.fmt.parseInt;
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const ga = init.gpa;
-    const args = try init.minimal.args.toSlice(init.arena.allocator());
-    if (args.len < 2) {
-        std.debug.print("Provide the input file from cmdline\n", .{});
-        return error.ExpectedArgument;
-    }
-
-    const file = try std.Io.Dir.cwd().openFile(io, args[1], .{ .mode = .read_only });
+    const file = try std.Io.Dir.cwd().openFile(io, "input", .{ .mode = .read_only });
     defer file.close(io);
     var file_buf: [128]u8 = undefined;
     var file_r = file.reader(io, &file_buf);
