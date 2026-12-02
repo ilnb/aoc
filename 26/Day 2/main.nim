@@ -39,7 +39,7 @@ for next in line:
   p1 = p1 + dist[curr][next]
   curr = next
 
-var counts = line.toCountTable()
+var counts = line.toCountTable
 
 const greedyOrder = "rvbgyo"
 curr = 'r'

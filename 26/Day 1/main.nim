@@ -5,9 +5,9 @@ var count: CountTable[int]
 for line in "input".lines:
   let val = line.strip.parseInt
   count.inc(val)
-count.sort()
+count.sort
 
-let items = toSeq(count.pairs)
+let items = count.pairs.toSeq
 
 var p1, p2 = 1'u64
 for i in countup(items.low, 2):
