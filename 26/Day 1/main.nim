@@ -1,6 +1,6 @@
 import tables, strutils, sequtils
 
-var count = initCountTable[int](initialSize = 10)
+var count: CountTable[int]
 
 for line in "input".lines:
   let val = line.strip.parseInt
