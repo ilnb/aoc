@@ -2,9 +2,8 @@ import strutils, tables
 
 const chars = "roygbv"
 
-type
-  SparseArray[T] = object
-    data: array[chars.len, T]
+type SparseArray[T] = object
+   data: array[chars.len, T]
 
 func toIdx(c: char): int {.inline.} =
   case c
