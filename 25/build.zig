@@ -14,7 +14,7 @@ pub fn build(b: *std.Build) !void {
     const arena = b.graph.arena;
     const global_step = b.getInstallStep();
 
-    const cwd = try std.Io.Dir.cwd().openDir(io, ".", .{ .iterate = true });
+    const cwd = try std.Io.Dir.cwd().openDir(io, b.root.root_dir.path orelse ".", .{ .iterate = true });
     defer cwd.close(io);
 
     var itr = cwd.iterate();
@@ -60,7 +60,7 @@ pub fn build(b: *std.Build) !void {
             const install_exe = b.addInstallArtifact(exe, .{});
             global_step.dependOn(&install_exe.step);
 
-            const build_step = b.step(b.fmt("build-{s}", .{suf}), b.fmt("Build {s}", .{suf}));
+            const build_step = b.step(b.fmt("bin-{s}", .{suf}), b.fmt("Build {s}", .{suf}));
             build_step.dependOn(&install_exe.step);
 
             const run_step = b.step(b.fmt("run-{s}", .{suf}), b.fmt("Run {s}", .{suf}));
