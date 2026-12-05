@@ -23,7 +23,7 @@ proc minPeriod(s: string): int =
 
 var p1 = 0
 for line in lines:
-  p1 = p1 + minPeriod(line)
+  p1 += minPeriod(line)
   entire.add(line.strip)
 
 echo "p1: ", p1

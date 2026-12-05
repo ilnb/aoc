@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #define LEN 1000
 
-int safetyCheckPtr(int *arr, int n, int *idx) {
+int safety_check_ptr(int *arr, int n, int *idx) {
   for (int i = 0; i < n; i++)
     for (int j = 0; j < n; j++)
       if (!arr[i]) {
@@ -22,7 +22,7 @@ int safetyCheckPtr(int *arr, int n, int *idx) {
   return 1;
 }
 
-int safetyCheck(int *arr, int n) {
+int safety_check(int *arr, int n) {
   for (int i = 0; i < n; i++)
     for (int j = 0; j < n; j++)
       if (!arr[i])
@@ -66,14 +66,14 @@ int main() {
     for (int j = 0; j < n - 1; j++)
       diff[j] = num[j + 1] - num[j];
     int idx, l;
-    l = safetyCheckPtr(diff, n - 1, &idx);
+    l = safety_check_ptr(diff, n - 1, &idx);
     if (l)
       safe++;
     else {
       elRemove(num, n, idx);
       for (int j = 0; j < n - 2; j++)
         diff[j] = num[j + 1] - num[j];
-      l = safetyCheck(diff, n - 2);
+      l = safety_check(diff, n - 2);
       if (l)
         allowed++;
       else {
@@ -82,7 +82,7 @@ int main() {
         elRemove(num, n, idx + 1);
         for (int j = 0; j < n - 2; j++)
           diff[j] = num[j + 1] - num[j];
-        l = safetyCheck(diff, n - 2);
+        l = safety_check(diff, n - 2);
         if (l)
           allowed++;
         else if (idx > 0) {
@@ -91,7 +91,7 @@ int main() {
           elRemove(num, n, idx - 1);
           for (int j = 0; j < n - 2; j++)
             diff[j] = num[j + 1] - num[j];
-          l = safetyCheck(diff, n - 2);
+          l = safety_check(diff, n - 2);
           if (l)
             allowed++;
         }

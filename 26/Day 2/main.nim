@@ -35,7 +35,7 @@ let line = "input".readFile.strip
 var p1, p2 = 0
 var curr = 'r'
 for next in line:
-  p1 = p1 + dist[curr][next]
+  p1 += dist[curr][next]
   curr = next
 
 var counts = line.toCountTable
@@ -45,7 +45,7 @@ curr = 'r'
 for c in greedyOrder:
   if counts[c] == 0: continue
   p2 += dist[curr][c]
-  p2 = p2 + 6 * (counts[c] - 1)
+  p2 += 6 * (counts[c] - 1)
   curr = c
 
 echo "p1: ", p1

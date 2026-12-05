@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #define LEN 1000
 
-void selsort(int *arr, int n) {
+void sel_sort(int *arr, int n) {
   for (int i = 0; i < n - 1; i++) {
     int min = i;
     for (int j = i + 1; j < n; j++)
@@ -23,8 +23,8 @@ int main() {
   for (int i = 0; i < LEN; i++)
     fscanf(f, "%d   %d\n", num1 + i, num2 + i);
   fclose(f);
-  selsort(num1, LEN);
-  selsort(num2, LEN);
+  sel_sort(num1, LEN);
+  sel_sort(num2, LEN);
   int dis = 0;
   for (int i = 0; i < LEN; i++) {
     int n = num1[i] - num2[i];

@@ -10,14 +10,16 @@ typedef struct {
   int sub;
 } rule;
 
-int checkUpdate(rule *, int *, int);
+bool check_update(rule *, int *, int);
 void fixer(rule *, int *, int);
 
-void swap(int *a, int *b) {
-  int t = *a;
-  *a = *b;
-  *b = t;
-}
+#define swap(a, b)                                                                                                                                                                 \
+  do {                                                                                                                                                                             \
+    static_assert(_Generic((a), typeof_unqual((b)): 1, default: 0), "swap needs arguments of the same type.");                                                                     \
+    auto _swap_tmp = a;                                                                                                                                                            \
+    a = b;                                                                                                                                                                         \
+    b = _swap_tmp;                                                                                                                                                                 \
+  } while (0)
 
 int main() {
   rule *rules = malloc(RULES * sizeof(rule));
@@ -42,10 +44,10 @@ int main() {
     for (int j = 0; j < count - 1; j++)
       fscanf(f, "%d,", &updates[j]);
     fscanf(f, "%d\n", &updates[count - 1]);
-    int *kek = NULL, p = 0;
+    int *kek = nullptr, p = 0;
     // valid updates
-    int flag = checkUpdate(rules, updates, count);
-    if (flag == 1)
+    bool flag = check_update(rules, updates, count);
+    if (flag)
       ordered += updates[count / 2];
     else {
       p = count;
@@ -67,20 +69,15 @@ int main() {
   return 0;
 }
 
-int checkUpdate(rule *rules, int *updates, int count) {
-  int flag = 1;
-  for (int j = 0; j < count; j++)
+bool check_update(rule *rules, int *updates, int count) {
+  bool flag = true;
+  for (int j = 0; flag && j < count; j++)
     for (int k = 0; k < count; k++) {
       int m = updates[j];
       int n = updates[k];
-      for (int l = 0; l < RULES; l++)
-        if (k > j) {
-          if (m == rules[l].sub && n == rules[l].main)
-            flag--;
-        } else if (k < j) {
-          if (m == rules[l].main && n == rules[l].sub)
-            flag--;
-        }
+      for (int l = 0; flag && l < RULES; l++)
+        if (k > j && m == rules[l].sub && n == rules[l].main || k < j && m == rules[l].main && n == rules[l].sub)
+          flag = false;
     }
   return flag;
 }
@@ -89,11 +86,6 @@ void fixer(rule *rules, int *kek, int count) {
   for (int j = 0; j < count; j++)
     for (int k = 0; k < count; k++)
       for (int l = 0; l < RULES; l++)
-        if (k > j) {
-          if (kek[j] == rules[l].sub && kek[k] == rules[l].main)
-            swap(kek + j, kek + k);
-        } else if (k < j) {
-          if (kek[j] == rules[l].main && kek[k] == rules[l].sub)
-            swap(kek + j, kek + k);
-        }
+        if (k > j && kek[j] == rules[l].sub && kek[k] == rules[l].main && k < j && kek[j] == rules[l].main && kek[k] == rules[l].sub)
+          swap(kek[j], kek[k]);
 }

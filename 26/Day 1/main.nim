@@ -11,9 +11,9 @@ let items = count.pairs.toSeq
 
 var p1, p2 = 1'u64
 for i in countup(items.low, 2):
-  p1 = p1 * uint64(items[i][0])
+  p1 *= uint64(items[i][0])
 for i in countdown(items.high, items.high - 2):
-  p2 = p2 * uint64(items[i][0])
+  p2 *= uint64(items[i][0])
 
 echo "p1: ", p1
 echo "p2: ", p2
