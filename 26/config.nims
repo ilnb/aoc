@@ -1,4 +1,4 @@
-import std/[os, strutils]
+import os, strutils
 
 proc targetDir(): string =
   let arg = paramStr(paramCount())

@@ -22,19 +22,19 @@ for i, op in splitted:
     if op[1] == 'b':
       ops[i] = Op(kind: popDig)
     elif op[2] == '-':
-      ops[i] = Op(kind: repDig, orig: parseInt $op[1], to: parseInt $op[^2])
+      ops[i] = Op(kind: repDig, orig: op[1].ord - '0'.ord, to: op[^2].ord - '0'.ord)
   elif op.len == 5:
     ops[i] = Op(kind: oct)
   elif op.len == 4:
     if op[1] == '*':
-      ops[i] = Op(kind: mulDig, dig: parseInt $op[2])
+      ops[i] = Op(kind: mulDig, dig: op[2].ord - '0'.ord)
     elif op[1] == '/':
-      ops[i] = Op(kind: divDig, dig: parseInt $op[2])
+      ops[i] = Op(kind: divDig, dig: op[2].ord - '0'.ord)
   elif op.len == 3:
-    ops[i] = Op(kind: addDig, dig: parseInt $op[1])
+    ops[i] = Op(kind: addDig, dig: op[1].ord - '0'.ord)
 
-var nums: HashSet[int]
 var
+  nums: HashSet[int]
   max = 3
   tries, num: int
 
@@ -82,8 +82,7 @@ nums.clear()
 nums.incl(0)
 num = 0
 runner(runP2):
-  if num < 10000 and num notin nums:
-    nums.incl(num)
+  if num < 10000 and not nums.containsOrIncl(num):
     runP2()
 
 for x in nums: p2 += x
