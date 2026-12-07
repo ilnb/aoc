@@ -10,7 +10,8 @@ typedef struct {
 static const int drow[4] = {-1, 0, 1, 0};
 static const int dcol[4] = {0, 1, 0, -1};
 
-#define LEN 130
+constexpr int LEN = 130;
+
 #define valid(r, c) (r >= 0 && r < LEN && c >= 0 && c < LEN)
 
 static bool cand[LEN][LEN];

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define N 40
+constexpr int N = 40;
 
 #define valid_idx(nx, ny) (nx >= 0 && nx < N && ny >= 0 && ny < N)
 

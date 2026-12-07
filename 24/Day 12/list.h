@@ -13,13 +13,13 @@ typedef struct list_head {
 
 #define list_entry(ptr, type, member) ((type *)((void *)(ptr) - offsetof(type, member)))
 
-static inline int list_is_first(const list_head *list, const list_head *head) { return list->prev == head; }
+static inline bool list_is_first(const list_head *list, const list_head *head) { return list->prev == head; }
 
-static inline int list_is_last(const list_head *list, const list_head *head) { return list->next == head; }
+static inline bool list_is_last(const list_head *list, const list_head *head) { return list->next == head; }
 
-static inline int list_is_head(const list_head *list, const list_head *head) { return list == head; }
+static inline bool list_is_head(const list_head *list, const list_head *head) { return list == head; }
 
-static inline int list_empty(const list_head *head) { return head->next == head; }
+static inline bool list_empty(const list_head *head) { return head->next == head; }
 
 static inline void __list_add(list_head *new, list_head *prev, list_head *next) {
   new->next = next;

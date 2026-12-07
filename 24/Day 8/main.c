@@ -8,7 +8,8 @@ typedef struct {
 
 DEF_DA(da, pair);
 
-#define N 50
+constexpr int N = 50;
+
 #define is_d(c) (c >= '0' && c <= '9')
 #define is_a(c) (c >= 'a' && c <= 'z')
 #define is_A(c) (c >= 'A' && c <= 'Z')

@@ -18,7 +18,8 @@ typedef struct {
     list_add_head(&ptr->node, &head);                                                                                                                                              \
   }
 
-#define N 140
+constexpr int N = 140;
+
 #define valid(x, y) (x >= 0 && x < N && y >= 0 && y < N)
 
 int dirs[5] = {1, 0, -1, 0, 1};
@@ -49,7 +50,7 @@ u64 bfs(int i, int j, char (*grid)[N + 1], bool (*vis)[N]) {
     ar++;
     peri += edge;
   }
-  return 1ull * peri * ar;
+  return peri * ar;
 }
 
 int main() {

@@ -1,7 +1,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#define LEN 1000
+
+constexpr int LEN = 1000;
 
 void sel_sort(int *arr, int n) {
   for (int i = 0; i < n - 1; i++) {

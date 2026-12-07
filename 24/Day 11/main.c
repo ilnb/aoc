@@ -2,7 +2,7 @@
 #include <assert.h>
 #include <stdio.h>
 
-#define N 8
+constexpr int N = 8;
 
 char *slice(const char *, int, int);
 

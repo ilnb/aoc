@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define N 850
+constexpr int N = 850;
 
 typedef uint64_t u64;
 typedef uint8_t u8;

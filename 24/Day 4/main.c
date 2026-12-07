@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define LEN 140
+constexpr int LEN = 140;
 
 typedef char *data;
 

@@ -13,7 +13,7 @@ int unwrap(char *buf) {
   return len;
 }
 
-#define N 20000
+constexpr int N = 20000;
 
 int main() {
   char buf[N];

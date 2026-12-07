@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define RULES 1176
-#define UPDATES 194
+constexpr int RULES = 1176;
+constexpr int UPDATES = 194;
 
 typedef struct {
   int main;
