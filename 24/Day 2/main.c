@@ -102,7 +102,7 @@ int main() {
     free(diff);
     free(temp);
   }
-  printf("safe: %d\nallowed: %d\ntotal: %d\n", safe, allowed, safe + allowed);
+  printf("p1: %d\np2: %d\n", safe, safe + allowed);
   fclose(fp);
   return 0;
 }
