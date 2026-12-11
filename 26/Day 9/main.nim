@@ -26,7 +26,7 @@ var grid = newSeq[seq[Trace]](N)
 for i, line in lines:
   grid[i] = newSeq[Trace](N)
   for j, c in line:
-    let trace = case c
+    grid[i][j] = case c
       of '#': obstruction
       of '.': undefined
       of '|': vertical
@@ -36,13 +36,12 @@ for i, line in lines:
       of 'L': upRight
       of 'J': upLeft
       else: raise newException(ValueError, "Unexpected char: '" & $c & "'")
-    grid[i][j] = trace
 
-var q: Deque[Point]
+var dq: Deque[Point]
 for i, v in grid.mpairs:
   for j, t in v.mpairs:
     if t == undefined:
-      q.addLast (i, j)
+      dq.addLast (i, j)
 
 const
   Deltas: array[TraceIdx, Point] = [
@@ -61,8 +60,8 @@ const
 
 proc validIdx(x, y: int): bool = x >= 0 and x < N and y >= 0 and y < N
 
-while q.len > 0:
-  let (x, y) = q.popFirst
+while dq.len > 0:
+  let (x, y) = dq.popFirst()
   if grid[x][y] != undefined: continue
 
   var
@@ -98,7 +97,7 @@ while q.len > 0:
         nx = x + dx
         ny = y + dy
       if validIdx(nx, ny) and grid[nx][ny] == undefined:
-        q.addLast (nx, ny)
+        dq.addLast (nx, ny)
 
 proc baseTime(t: Trace): u64 =
   if   t == vertical:   2
@@ -225,10 +224,10 @@ for i in 0 ..< N:
 for i in 0 ..< N:
   for j in 0 ..< N:
     if grid[i][j] == undefined:
-      q.addLast (i, j)
+      dq.addLast (i, j)
 
-while q.len > 0:
-  let (x, y) = q.popFirst
+while dq.len > 0:
+  let (x, y) = dq.popFirst()
   if grid[x][y] != undefined: continue
 
   var
@@ -295,12 +294,12 @@ while q.len > 0:
         nx = x + dx
         ny = y + dy
       if validIdx(nx, ny) and grid[nx][ny] == undefined:
-        q.addLast (nx, ny)
+        dq.addLast (nx, ny)
 
     let sid = segId[x][y]
     if sid >= 0:
       for (x, y) in segEnds[sid]:
         if validIdx(x, y) and grid[x][y] == undefined:
-          q.addLast (x, y)
+          dq.addLast (x, y)
 
 echo "p2: ", calcProd()

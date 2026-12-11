@@ -1,7 +1,8 @@
 import strutils, strformat, sets
 
-let line = "input".readFile.strip
-let splitted = line.split(' ')
+let
+  line = "input".readFile.strip
+  splitted = line.split(' ')
 
 type
   OpKind = enum

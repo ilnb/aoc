@@ -9,11 +9,13 @@ proc mat[T](row, col: int): seq[seq[T]] =
 proc `div`(p: Point, x: int): Point =
   return (p.x div x, p.y div x)
 
-let lines = "input".readFile.strip.splitLines
-let N = lines.len
+let
+  lines = "input".readFile.strip.splitLines
+  N = lines.len
 
-var points: seq[Point] = @[]
-var hasPoint = mat[bool](N, N)
+var
+  points: seq[Point] = @[]
+  hasPoint = mat[bool](N, N)
 
 for i, line in lines:
   for j, c in line:
@@ -31,13 +33,14 @@ proc countSquares(): Point =
 #      .        .
 #      .        .
 #      p1.......p2
-      let (x2, y2) = p2
-      let dx = x2 - x1
-      let dy = y2 - y1
-      let x3 = x1 - dy
-      let y3 = y1 + dx
-      let x4 = x2 - dy
-      let y4 = y2 + dx
+      let
+        (x2, y2) = p2
+        dx = x2 - x1
+        dy = y2 - y1
+        x3 = x1 - dy
+        y3 = y1 + dx
+        x4 = x2 - dy
+        y4 = y2 + dx
 
       if x3 in 0 ..< N and y3 in 0 ..< N and
          x4 in 0 ..< N and y4 in 0 ..< N and

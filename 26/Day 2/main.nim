@@ -30,15 +30,16 @@ for i, c1 in chars:
     if i == j: dist[c1][c2] = chars.len
     else: dist[c1][c2] = (j - i + chars.len) mod chars.len
 
-let line = "input".readFile.strip
+let
+  line = "input".readFile.strip
+  counts = line.toCountTable
 
-var p1, p2 = 0
-var curr = 'r'
+var
+  p1, p2 = 0
+  curr = 'r'
 for next in line:
   p1 += dist[curr][next]
   curr = next
-
-var counts = line.toCountTable
 
 const greedyOrder = "rvbgyo"
 curr = 'r'

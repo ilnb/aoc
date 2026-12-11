@@ -16,7 +16,7 @@ for line in lines:
 
 var
   gCopy = graph
-  q: Deque[int]
+  dq: Deque[int]
   qset: HashSet[int]
 
 proc isBeach(u: int): bool = gCopy[u].card in 2..3
@@ -24,15 +24,15 @@ proc isBeach(u: int): bool = gCopy[u].card in 2..3
 for u in gCopy.keys:
   if u.isBeach:
     qset.incl u
-    q.addLast u
+    dq.addLast u
 
-while gCopy.len > 1 and q.len > 0:
-  let u = q.popFirst
+while gCopy.len > 1 and dq.len > 0:
+  let u = dq.popFirst()
   for v in gCopy[u]:
     gCopy[v].excl u
     if v notin qset and v.isBeach:
       qset.incl v
-      q.addLast v
+      dq.addLast v
   gCopy.del u
 
 for k in gCopy.keys: echo "p1: ", k
@@ -46,8 +46,9 @@ const
 
 proc bfs(src: int): Table[int, int] =
   result[src] = 0
-  var q = @[src]
-  var i = 0
+  var
+    q = @[src]
+    i = 0
   while i < q.len:
     let u = q[i]
     inc i
@@ -56,15 +57,19 @@ proc bfs(src: int): Table[int, int] =
         result[v] = result[u] + 1
         q.add v
 
-let corners = graph.keys.toSeq.filterIt(graph[it].len == 2)
-let dA = bfs(corners[0])
+let
+  corners = graph.keys.toSeq.filterIt(graph[it].len == 2)
+  dA = bfs(corners[0])
+
 var far = corners[0]
 for n, d in dA:
   if d > dA[far]:
     far = n
-let cB = corners.filterIt(it != corners[0] and dA[it] < dA[far])[0]
-let dB = bfs(cB)
-let w1 = dA[cB]
+
+let
+  cB = corners.filterIt(it != corners[0] and dA[it] < dA[far])[0]
+  dB = bfs(cB)
+  w1 = dA[cB]
 
 var coord: Table[int, Point]
 for n, d in dA:

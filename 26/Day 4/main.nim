@@ -2,8 +2,9 @@ import strutils
 
 let lines = "input".readFile.strip.splitLines
 
-var buf: array[20000, char]
-var entire: string
+var
+  buf: array[20000, char]
+  entire: string
 
 proc minPeriod(s: string): int =
   var curr = 1

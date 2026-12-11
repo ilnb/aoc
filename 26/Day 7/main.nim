@@ -16,8 +16,9 @@ for line in lines:
     parts[4].getIdx
 
 let n = nameIdx.len
-var rowsX: seq[seq[float]]
-var rowsY: seq[seq[float]]
+var
+  rowsX: seq[seq[float]]
+  rowsY: seq[seq[float]]
 
 proc addEq(coeffs: seq[tuple[v: int, c: float]], rhsX: float, rhsY: float) =
   var
@@ -50,10 +51,11 @@ for line in lines:
     raise newException(ValueError, "Unexpected line format: " & line)
 
 proc gauss(rows: seq[seq[float]], n: int): seq[float] =
-  var a = rows
   let m = a.len
-  var pivots: seq[int]
-  var row = 0
+  var
+    a = rows
+    pivots: seq[int]
+    row = 0
   for col in 0 ..< n:
     if row == m: break
     var piv = row
